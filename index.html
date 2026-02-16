@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK TI Bali Global Karangasem - Sistem Absensi Digital</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        /* Login Page */
+        #loginPage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.8s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 40px;
+        }
+        
+        .login-header h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: #f5f5f5;
+            padding: 5px;
+            border-radius: 10px;
+        }
+        
+        .login-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: #666;
+        }
+        
+        .login-tab.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .login-form {
+            display: none;
+        }
+        
+        .login-form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+        
+        .btn-login, .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-login:hover, .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102,126,234,0.4);
+        }
+        
+        .btn-google {
+            width: 100%;
+            padding: 14px;
+            background: white;
+            color: #333;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-google:hover {
+            background: #f8f9fa;
+            border-color: #667eea;
+        }
+        
+        .separator {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .separator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        
+        .separator span {
+            background: white;
+            padding: 0 10px;
+            color: #666;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Main App */
+        #mainApp {
+            display: none;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            overflow-y: auto;
+            transition: all 0.3s;
+        }
+        
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+        
+        .sidebar-header {
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .sidebar-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .sidebar-menu {
+            padding: 20px;
+        }
+        
+        .menu-category {
+            margin-bottom: 25px;
+        }
+        
+        .menu-category-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #999;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            transition: all 0.3s;
+            gap: 12px;
+            cursor: pointer;
+        }
+        
+        .menu-item i {
+            width: 20px;
+            font-size: 18px;
+        }
+        
+        .menu-item:hover {
+            background: rgba(102,126,234,0.1);
+            color: #667eea;
+        }
+        
+        .menu-item.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+        
+        .main-content.expanded {
+            margin-left: 0;
+        }
+        
+        /* Top Navbar */
+        .top-navbar {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .menu-toggle {
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+        
+        .menu-toggle:hover {
+            color: #667eea;
+        }
+        
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 22px;
+            color: #666;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            padding: 2px 5px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+        
+        .user-profile:hover {
+            background: #f8f9fa;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .user-info {
+            line-height: 1.4;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .user-role {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        /* Content Pages */
+        .content-page {
+            display: none;
+            animation: fadeInPage 0.5s ease;
+        }
+        
+        .content-page.active {
+            display: block;
+        }
+        
+        @keyframes fadeInPage {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .stat-content h3 {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+        
+        .stat-content h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .stat-content p {
+            font-size: 12px;
+            color: #10b981;
+        }
+        
+        /* Tables */
+        .data-table {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .table-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            text-align: left;
+            padding: 15px 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        tr:hover td {
+            background: #f8f9fa;
+        }
+        
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge-warning {
+            background: #fed7aa;
+            color: #92400e;
+        }
+        
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .badge-info {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .btn-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: none;
+            background: #f0f0f0;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-icon:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 5px 15px;
+            font-size: 12px;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .modal-close {
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #e0e0e0;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        
+        .upload-area i {
+            font-size: 40px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .top-navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-left {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .nav-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .user-info {
+                display: none;
+            }
+        }
+        
+        /* Jurusan Badge */
+        .jurusan-badge {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        /* Loading */
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+        
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h2>SMK TI Bali Global</h2>
+                <p>Karangasem - Sistem Absensi Digital</p>
+            </div>
+            
+            <div class="login-tabs">
+                <div class="login-tab active" onclick="switchTab('developer')">Developer</div>
+                <div class="login-tab" onclick="switchTab('guru')">Guru</div>
+                <div class="login-tab" onclick="switchTab('siswa')">Siswa</div>
+            </div>
+            
+            <!-- Developer Login -->
+            <div class="login-form active" id="developerLogin">
+                <form onsubmit="loginDeveloper(event)">
+                    <div class="form-group">
+                        <label>Email Developer</label>
+                        <input type="email" id="devEmail" value="saputraamanah999@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="devPassword" value="saputra123@" required>
+                    </div>
+                    <button type="submit" class="btn-login">Login sebagai Developer</button>
+                </form>
+            </div>
+            
+            <!-- Guru Login -->
+            <div class="login-form" id="guruLogin">
+                <form onsubmit="loginGuru(event)">
+                    <div class="form-group">
+                        <label>Email Guru</label>
+                        <input type="email" id="guruEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="guruPassword" required>
+                    </div>
+                    <button type="submit" class="btn-login">Login sebagai Guru</button>
+                </form>
+                <div class="separator"><span>atau</span></div>
+                <button class="btn-google" onclick="loginWithGoogle('guru')">
+                    <i class="fab fa-google"></i> Login dengan Google
+                </button>
+            </div>
+            
+            <!-- Siswa Login -->
+            <div class="login-form" id="siswaLogin">
+                <form onsubmit="loginSiswa(event)">
+                    <div class="form-group">
+                        <label>NISN</label>
+                        <input type="text" id="siswaNISN" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="siswaPassword" required>
+                    </div>
+                    <button type="submit" class="btn-login">Login sebagai Siswa</button>
+                </form>
+                <div class="separator"><span>atau</span></div>
+                <button class="btn-google" onclick="loginWithGoogle('siswa')">
+                    <i class="fab fa-google"></i> Login dengan Google
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>SMK TI Bali Global</h3>
+                <p>Karangasem</p>
+                <p style="font-size: 11px; margin-top: 10px;" id="userInfo">Loading...</p>
+            </div>
+            <div class="sidebar-menu" id="sidebarMenu"></div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent">
+            <!-- Top Navbar -->
+            <div class="top-navbar">
+                <div class="nav-left">
+                    <i class="fas fa-bars menu-toggle" onclick="toggleSidebar()"></i>
+                    <span class="page-title" id="currentPageTitle">Dashboard</span>
+                </div>
+                <div class="nav-right">
+                    <div class="notification-icon" onclick="showNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationBadge">0</span>
+                    </div>
+                    <div class="user-profile" onclick="toggleUserMenu()">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <div class="user-name" id="userDisplayName">Loading...</div>
+                            <div class="user-role" id="userRole">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dashboard Page -->
+            <div class="content-page active" id="pageDashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-content">
+                            <h3>Total Siswa</h3>
+                            <h2 id="totalSiswa">0</h2>
+                            <p>Aktif semester ini</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <div class="stat-content">
+                            <h3>Total Guru</h3>
+                            <h2 id="totalGuru">0</h2>
+                            <p>PNS + Honorer</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="stat-content">
+                            <h3>Absensi Hari Ini</h3>
+                            <h2 id="absenHariIni">0</h2>
+                            <p>Hadir: <span id="hadirHariIni">0</span></p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-content">
+                            <h3>Keterlambatan</h3>
+                            <h2 id="totalTelat">0</h2>
+                            <p>Minggu ini</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="data-table">
+                            <div class="table-header">
+                                <h3>Absensi Hari Ini</h3>
+                                <button class="btn-sm" onclick="refreshAbsensi()">Refresh</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table id="todayAbsensiTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Nama</th>
+                                            <th>Kelas</th>
+                                            <th>Status</th>
+                                            <th>Waktu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="todayAbsensiBody">
+                                        <tr><td colspan="4" style="text-align: center;">Loading...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="data-table">
+                            <div class="table-header">
+                                <h3>Izin Menunggu</h3>
+                                <button class="btn-sm" onclick="changePage('izin')">Lihat Semua</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table id="pendingIzinTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Nama</th>
+                                            <th>Kelas</th>
+                                            <th>Jenis</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pendingIzinBody">
+                                        <tr><td colspan="4" style="text-align: center;">Loading...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Siswa Page -->
+            <div class="content-page" id="pageSiswa">
+                <div class="data-table">
+                    <div class="table-header">
+                        <h3>Data Siswa</h3>
+                        <button class="btn-sm" onclick="tambahSiswa()">Tambah Siswa</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="siswaTable">
+                            <thead>
+                                <tr>
+                                    <th>NISN</th>
+                                    <th>Nama</th>
+                                    <th>Kelas</th>
+                                    <th>Jurusan</th>
+                                    <th>Wali Kelas</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="siswaBody">
+                                <tr><td colspan="7" style="text-align: center;">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Guru Page -->
+            <div class="content-page" id="pageGuru">
+                <div class="data-table">
+                    <div class="table-header">
+                        <h3>Data Guru</h3>
+                        <button class="btn-sm" onclick="tambahGuru()">Tambah Guru</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="guruTable">
+                            <thead>
+                                <tr>
+                                    <th>NUPTK</th>
+                                    <th>Nama</th>
+                                    <th>Jabatan</th>
+                                    <th>Wali Kelas</th>
+                                    <th>Mapel</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="guruBody">
+                                <tr><td colspan="6" style="text-align: center;">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Absensi Page -->
+            <div class="content-page" id="pageAbsensi">
+                <div class="data-table">
+                    <div class="table-header">
+                        <h3>Form Absensi</h3>
+                        <div>
+                            <select id="filterKelasAbsensi" class="form-control" style="width: 150px; display: inline-block;">
+                                <option value="">Kelas</option>
+                                <option value="10">Kelas 10</option>
+                                <option value="11">Kelas 11</option>
+                                <option value="12">Kelas 12</option>
+                            </select>
+                            <select id="filterJurusanAbsensi" class="form-control" style="width: 150px; display: inline-block;">
+                                <option value="">Jurusan</option>
+                                <option value="RPL">RPL</option>
+                                <option value="TKJ">TKJ</option>
+                                <option value="MM">MM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="absensiTable">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th>Kelas</th>
+                                    <th>Jurusan</th>
+                                    <th>Status</th>
+                                    <th>Keterangan</th>
+                                    <th>Bukti</th>
+                                </tr>
+                            </thead>
+                            <tbody id="absensiBody">
+                                <tr><td colspan="7" style="text-align: center;">Pilih kelas dan jurusan</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top: 20px; text-align: right;">
+                        <button class="btn-sm" onclick="simpanAbsensi()">Simpan Absensi</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Izin Page -->
+            <div class="content-page" id="pageIzin">
+                <div class="data-table">
+                    <div class="table-header">
+                        <h3>Pengajuan Izin / Sakit</h3>
+                        <button class="btn-sm" onclick="ajukanIzin()">Ajukan Izin</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="izinTable">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Nama</th>
+                                    <th>Kelas</th>
+                                    <th>Jenis</th>
+                                    <th>Keterangan</th>
+                                    <th>Status</th>
+                                    <th>Surat</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="izinBody">
+                                <tr><td colspan="8" style="text-align: center;">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kas Page -->
+            <div class="content-page" id="pageKas">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+                        <div class="stat-content">
+                            <h3>Total Kas</h3>
+                            <h2 id="totalKas">Rp 0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-content">
+                            <h3>Sudah Bayar</h3>
+                            <h2 id="sudahBayar">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+                        <div class="stat-content">
+                            <h3>Belum Bayar</h3>
+                            <h2 id="belumBayar">0</h2>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="data-table">
+                    <div class="table-header">
+                        <h3>Pembayaran Uang Kas</h3>
+                        <button class="btn-sm" onclick="tambahPembayaran()">Tambah Pembayaran</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="kasTable">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th>Kelas</th>
+                                    <th>Bulan</th>
+                                    <th>Jumlah</th>
+                                    <th>Tanggal Bayar</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="kasBody">
+                                <tr><td colspan="8" style="text-align: center;">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- OSIS Page -->
+            <div class="content-page" id="pageOsis">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-content">
+                            <h3>Keterlambatan</h3>
+                            <h2 id="totalTelatOsis">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-user-tag"></i></div>
+                        <div class="stat-content">
+                            <h3>Rambut Panjang</h3>
+                            <h2 id="totalRambut">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-tshirt"></i></div>
+                        <div class="stat-content">
+                            <h3>Kerapian</h3>
+                            <h2 id="totalKerapian">0</h2>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="data-table">
+                            <h3>Catat Pelanggaran</h3>
+                            <form onsubmit="simpanPelanggaran(event)">
+                                <div class="form-group">
+                                    <label>Nama Siswa</label>
+                                    <select id="osisSiswa" class="form-control" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Kelas</label>
+                                    <input type="text" id="osisKelas" class="form-control" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Jurusan</label>
+                                    <input type="text" id="osisJurusan" class="form-control" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Jenis Pelanggaran</label>
+                                    <select id="osisJenis" class="form-control">
+                                        <option value="telat">Terlambat</option>
+                                        <option value="rambut">Rambut Panjang</option>
+                                        <option value="seragam">Seragam Tidak Rapi</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Keterangan</label>
+                                    <textarea id="osisKeterangan" class="form-control" rows="3"></textarea>
+                                </div>
+                                <button type="submit" class="btn-sm">Simpan</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="data-table">
+                            <h3>Riwayat Pelanggaran</h3>
+                            <div class="table-responsive">
+                                <table id="pelanggaranTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Nama</th>
+                                            <th>Kelas</th>
+                                            <th>Jenis</th>
+                                            <th>Tanggal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pelanggaranBody">
+                                        <tr><td colspan="4" style="text-align: center;">Loading...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Developer Page -->
+            <div class="content-page" id="pageDeveloper">
+                <div class="data-table">
+                    <h3>Panel Developer</h3>
+                    <ul class="nav nav-tabs mb-3">
+                        <li class="nav-item"><a class="nav-link active" href="#" onclick="showDevTab('users')">Users</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" onclick="showDevTab('roles')">Assign Role</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" onclick="showDevTab('backup')">Backup</a></li>
+                    </ul>
+                    
+                    <div id="devUsers">
+                        <div class="table-responsive">
+                            <table id="usersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Nama</th>
+                                        <th>Kelas/Jurusan</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="devUsersBody">
+                                    <tr><td colspan="5" style="text-align: center;">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="devRoles" style="display: none;">
+                        <form onsubmit="assignRole(event)">
+                            <div class="form-group">
+                                <label>Pilih User</label>
+                                <select id="devUserSelect" class="form-control"></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Role</label>
+                                <select id="devRoleSelect" class="form-control">
+                                    <option value="siswa">Siswa</option>
+                                    <option value="guru">Guru</option>
+                                    <option value="wali">Wali Kelas</option>
+                                    <option value="osis">OSIS</option>
+                                    <option value="bendahara">Bendahara</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Kelas</label>
+                                <select id="devKelas" class="form-control">
+                                    <option value="">-</option>
+                                    <option value="10">Kelas 10</option>
+                                    <option value="11">Kelas 11</option>
+                                    <option value="12">Kelas 12</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Jurusan</label>
+                                <select id="devJurusan" class="form-control">
+                                    <option value="">-</option>
+                                    <option value="RPL">RPL</option>
+                                    <option value="TKJ">TKJ</option>
+                                    <option value="MM">MM</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-sm">Assign</button>
+                        </form>
+                    </div>
+                    
+                    <div id="devBackup" style="display: none;">
+                        <button class="btn-sm" onclick="backupDatabase()">Backup Database</button>
+                        <button class="btn-sm" onclick="restoreDatabase()">Restore Database</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal Title</h3>
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button class="btn-sm" onclick="closeModal()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    
+    <!-- Libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        // Firebase Config
+        const firebaseConfig = {
+        apiKey: "AIzaSyAkLcYEkg4Yp16pbUCIlH7012Ut4Xi02ks",
+        authDomain: "absensii-e6e72.firebaseapp.com",
+        databaseURL: "https://absensii-e6e72-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "absensii-e6e72",
+        storageBucket: "absensii-e6e72.firebasestorage.app",
+        messagingSenderId: "556643295146",
+        appId: "1:556643295146:web:7102ef592a2b04b29615d3",
+        measurementId: "G-8YTM2D55GP"
+        };
+        
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const storage = firebase.storage();
+        
+        let currentUser = null;
+        let currentRole = null;
+        
+        // Hide loading screen
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                }, 500);
+            }, 1000);
+            
+            // Check auth state
+            auth.onAuthStateChanged(async (user) => {
+                if (user) {
+                    const userDoc = await db.collection('users').doc(user.uid).get();
+                    if (userDoc.exists) {
+                        currentUser = user;
+                        currentRole = userDoc.data().role;
+                        showMainApp();
+                        loadUserData();
+                        loadDashboardData();
+                        initMenu();
+                    } else {
+                        showLogin();
+                    }
+                } else {
+                    showLogin();
+                }
+            });
+        });
+        
+        // Switch login tab
+        function switchTab(tab) {
+            document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
+            document.querySelector(`.login-tab[onclick="switchTab('${tab}')"]`).classList.add('active');
+            document.getElementById(tab + 'Login').classList.add('active');
+        }
+        
+        // Login functions
+        async function loginDeveloper(e) {
+            e.preventDefault();
+            const email = document.getElementById('devEmail').value;
+            const password = document.getElementById('devPassword').value;
+            
+            if (email === 'saputraamanah999@gmail.com' && password === 'saputra123@') {
+                try {
+                    const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                    await db.collection('users').doc(userCredential.user.uid).set({
+                        email: email,
+                        role: 'developer',
+                        name: 'Developer',
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                } catch (error) {
+                    if (error.code === 'auth/user-not-found') {
+                        const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                        await db.collection('users').doc(userCredential.user.uid).set({
+                            email: email,
+                            role: 'developer',
+                            name: 'Developer',
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                    } else {
+                        Swal.fire('Error', error.message, 'error');
+                    }
+                }
+            } else {
+                Swal.fire('Error', 'Email atau password salah', 'error');
+            }
+        }
+        
+        function loginGuru(e) {
+            e.preventDefault();
+            const email = document.getElementById('guruEmail').value;
+            const password = document.getElementById('guruPassword').value;
+            auth.signInWithEmailAndPassword(email, password).catch(error => {
+                Swal.fire('Error', error.message, 'error');
+            });
+        }
+        
+        function loginSiswa(e) {
+            e.preventDefault();
+            Swal.fire('Info', 'Siswa harus login dengan Google', 'info');
+        }
+        
+        async function loginWithGoogle(role) {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            try {
+                const result = await auth.signInWithPopup(provider);
+                const user = result.user;
+                const userDoc = await db.collection('users').doc(user.uid).get();
+                if (!userDoc.exists) {
+                    await db.collection('users').doc(user.uid).set({
+                        email: user.email,
+                        name: user.displayName,
+                        role: role,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                }
+            } catch (error) {
+                Swal.fire('Error', error.message, 'error');
+            }
+        }
+        
+        function showLogin() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('mainApp').style.display = 'none';
+        }
+        
+        function showMainApp() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+        }
+        
+        async function logout() {
+            await auth.signOut();
+            window.location.reload();
+        }
+        
+        // Toggle sidebar
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+            document.getElementById('mainContent').classList.toggle('expanded');
+        }
+        
+        // Initialize menu based on role
+        function initMenu() {
+            const menu = document.getElementById('sidebarMenu');
+            let html = '';
+            
+            if (currentRole === 'developer') {
+                html = `
+                    <div class="menu-category">
+                        <div class="menu-category-title">MAIN</div>
+                        <div class="menu-item active" onclick="changePage('dashboard')"><i class="fas fa-home"></i> Dashboard</div>
+                        <div class="menu-item" onclick="changePage('siswa')"><i class="fas fa-users"></i> Data Siswa</div>
+                        <div class="menu-item" onclick="changePage('guru')"><i class="fas fa-chalkboard-teacher"></i> Data Guru</div>
+                        <div class="menu-item" onclick="changePage('absensi')"><i class="fas fa-calendar-check"></i> Absensi</div>
+                        <div class="menu-item" onclick="changePage('izin')"><i class="fas fa-file-medical"></i> Izin / Sakit</div>
+                        <div class="menu-item" onclick="changePage('kas')"><i class="fas fa-wallet"></i> Uang Kas</div>
+                        <div class="menu-item" onclick="changePage('osis')"><i class="fas fa-user-tie"></i> OSIS</div>
+                        <div class="menu-item" onclick="changePage('developer')"><i class="fas fa-code"></i> Developer</div>
+                        <div class="menu-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+                    </div>
+                `;
+            } else if (currentRole === 'guru' || currentRole === 'wali') {
+                html = `
+                    <div class="menu-category">
+                        <div class="menu-category-title">MAIN</div>
+                        <div class="menu-item active" onclick="changePage('dashboard')"><i class="fas fa-home"></i> Dashboard</div>
+                        <div class="menu-item" onclick="changePage('absensi')"><i class="fas fa-calendar-check"></i> Absensi</div>
+                        <div class="menu-item" onclick="changePage('izin')"><i class="fas fa-file-medical"></i> Persetujuan Izin</div>
+                        <div class="menu-item" onclick="changePage('siswa')"><i class="fas fa-users"></i> Data Siswa</div>
+                        <div class="menu-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+                    </div>
+                `;
+            } else if (currentRole === 'siswa') {
+                html = `
+                    <div class="menu-category">
+                        <div class="menu-category-title">MAIN</div>
+                        <div class="menu-item active" onclick="changePage('dashboard')"><i class="fas fa-home"></i> Dashboard</div>
+                        <div class="menu-item" onclick="changePage('absensi')"><i class="fas fa-calendar-check"></i> Riwayat Absensi</div>
+                        <div class="menu-item" onclick="changePage('izin')"><i class="fas fa-file-medical"></i> Ajukan Izin</div>
+                        <div class="menu-item" onclick="changePage('kas')"><i class="fas fa-wallet"></i> Uang Kas</div>
+                        <div class="menu-item" onclick="editProfile()"><i class="fas fa-user-edit"></i> Edit Profil</div>
+                        <div class="menu-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+                    </div>
+                `;
+            } else if (currentRole === 'osis') {
+                html = `
+                    <div class="menu-category">
+                        <div class="menu-category-title">OSIS</div>
+                        <div class="menu-item active" onclick="changePage('dashboard')"><i class="fas fa-home"></i> Dashboard</div>
+                        <div class="menu-item" onclick="changePage('osis')"><i class="fas fa-clipboard-list"></i> Catat Pelanggaran</div>
+                        <div class="menu-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+                    </div>
+                `;
+            }
+            
+            menu.innerHTML = html;
+        }
+        
+        // Change page
+        function changePage(page) {
+            document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+            event.target.closest('.menu-item').classList.add('active');
+            
+            document.querySelectorAll('.content-page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + page.charAt(0).toUpperCase() + page.slice(1)).classList.add('active');
+            
+            document.getElementById('currentPageTitle').textContent = page.charAt(0).toUpperCase() + page.slice(1);
+            
+            // Load page data
+            switch(page) {
+                case 'dashboard': loadDashboardData(); break;
+                case 'siswa': loadSiswaData(); break;
+                case 'guru': loadGuruData(); break;
+                case 'absensi': loadAbsensiData(); break;
+                case 'izin': loadIzinData(); break;
+                case 'kas': loadKasData(); break;
+                case 'osis': loadOsisData(); break;
+                case 'developer': loadDeveloperData(); break;
+            }
+        }
+        
+        // Load user data
+        async function loadUserData() {
+            if (!currentUser) return;
+            const doc = await db.collection('users').doc(currentUser.uid).get();
+            const data = doc.data();
+            document.getElementById('userDisplayName').textContent = data.name || 'User';
+            document.getElementById('userRole').textContent = data.role || 'Unknown';
+            document.getElementById('userAvatar').textContent = (data.name || 'U').charAt(0).toUpperCase();
+            document.getElementById('userInfo').innerHTML = `${data.name}<br>${data.role}`;
+        }
+        
+        // Dashboard
+        async function loadDashboardData() {
+            try {
+                const siswa = await db.collection('siswa').get();
+                document.getElementById('totalSiswa').textContent = siswa.size;
+                
+                const guru = await db.collection('guru').get();
+                document.getElementById('totalGuru').textContent = guru.size;
+                
+                const today = new Date().toISOString().split('T')[0];
+                const absensi = await db.collection('absensi').where('tanggal', '==', today).get();
+                document.getElementById('absenHariIni').textContent = absensi.size;
+                
+                let hadir = 0;
+                absensi.forEach(d => { if (d.data().status === 'hadir') hadir++; });
+                document.getElementById('hadirHariIni').textContent = hadir;
+                
+                const telat = await db.collection('pelanggaran').where('jenis', '==', 'telat').get();
+                document.getElementById('totalTelat').textContent = telat.size;
+                
+                // Today's absensi
+                let absHtml = '';
+                absensi.forEach(d => {
+                    const data = d.data();
+                    absHtml += `<tr><td>${data.nama}</td><td>${data.kelas}</td><td><span class="badge badge-success">${data.status}</span></td><td>${data.waktu || '-'}</td></tr>`;
+                });
+                document.getElementById('todayAbsensiBody').innerHTML = absHtml || '<tr><td colspan="4" style="text-align: center;">Tidak ada data</td></tr>';
+                
+                // Pending izin
+                const izin = await db.collection('izin').where('status', '==', 'pending').limit(5).get();
+                let izinHtml = '';
+                izin.forEach(d => {
+                    const data = d.data();
+                    izinHtml += `<tr><td>${data.nama}</td><td>${data.kelas}</td><td><span class="badge badge-warning">${data.jenis}</span></td><td><button class="btn-icon" onclick="setujuiIzin('${d.id}')"><i class="fas fa-check"></i></button></td></tr>`;
+                });
+                document.getElementById('pendingIzinBody').innerHTML = izinHtml || '<tr><td colspan="4" style="text-align: center;">Tidak ada izin</td></tr>';
+                
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        
+        // Siswa
+        async function loadSiswaData() {
+            try {
+                const data = await db.collection('siswa').get();
+                let html = '';
+                data.forEach(d => {
+                    const s = d.data();
+                    html += `<tr><td>${s.nisn || '-'}</td><td>${s.nama}</td><td>${s.kelas}</td><td><span class="jurusan-badge">${s.jurusan}</span></td><td>${s.waliKelas || '-'}</td><td><span class="badge badge-success">Aktif</span></td><td><button class="btn-icon" onclick="editSiswa('${d.id}')"><i class="fas fa-edit"></i></button><button class="btn-icon" onclick="hapusSiswa('${d.id}')"><i class="fas fa-trash"></i></button></td></tr>`;
+                });
+                document.getElementById('siswaBody').innerHTML = html || '<tr><td colspan="7" style="text-align: center;">Belum ada data</td></tr>';
+                
+                if ($.fn.DataTable.isDataTable('#siswaTable')) {
+                    $('#siswaTable').DataTable().destroy();
+                }
+                $('#siswaTable').DataTable({
+                    language: { url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/id.json' }
+                });
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        
+        function tambahSiswa() {
+            document.getElementById('modalTitle').textContent = 'Tambah Siswa';
+            document.getElementById('modalBody').innerHTML = `
+                <form id="formSiswa">
+                    <div class="form-group"><label>NISN</label><input type="text" id="nisn" class="form-control" required></div>
+                    <div class="form-group"><label>Nama</label><input type="text" id="namaSiswa" class="form-control" required></div>
+                    <div class="form-group"><label>Kelas</label><select id="kelasSiswa" class="form-control"><option value="10">Kelas 10</option><option value="11">Kelas 11</option><option value="12">Kelas 12</option></select></div>
+                    <div class="form-group"><label>Jurusan</label><select id="jurusanSiswa" class="form-control"><option value="RPL">RPL</option><option value="TKJ">TKJ</option><option value="MM">MM</option></select></div>
+                    <div class="form-group"><label>Wali Kelas</label><select id="waliKelasSiswa" class="form-control"></select></div>
+                    <button type="submit" class="btn-sm">Simpan</button>
+                </form>
+            `;
+            
+            db.collection('guru').where('jabatan', '==', 'wali kelas').get().then(snap => {
+                let options = '<option value="">Pilih</option>';
+                snap.forEach(d => options += `<option value="${d.data().nama}">${d.data().nama}</option>`);
+                document.getElementById('waliKelasSiswa').innerHTML = options;
+            });
+            
+            document.getElementById('modal').classList.add('show');
+            
+            document.getElementById('formSiswa').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await db.collection('siswa').add({
+                    nisn: document.getElementById('nisn').value,
+                    nama: document.getElementById('namaSiswa').value,
+                    kelas: document.getElementById('kelasSiswa').value,
+                    jurusan: document.getElementById('jurusanSiswa').value,
+                    waliKelas: document.getElementById('waliKelasSiswa').value
+                });
+                Swal.fire('Sukses', 'Data disimpan', 'success');
+                closeModal();
+                loadSiswaData();
+            });
+        }
+        
+        function editSiswa(id) {
+            db.collection('siswa').doc(id).get().then(doc => {
+                const d = doc.data();
+                document.getElementById('modalTitle').textContent = 'Edit Siswa';
+                document.getElementById('modalBody').innerHTML = `
+                    <form id="formSiswa">
+                        <div class="form-group"><label>NISN</label><input type="text" id="nisn" value="${d.nisn}" class="form-control"></div>
+                        <div class="form-group"><label>Nama</label><input type="text" id="namaSiswa" value="${d.nama}" class="form-control"></div>
+                        <div class="form-group"><label>Kelas</label><select id="kelasSiswa" class="form-control"><option ${d.kelas=='10'?'selected':''} value="10">10</option><option ${d.kelas=='11'?'selected':''} value="11">11</option><option ${d.kelas=='12'?'selected':''} value="12">12</option></select></div>
+                        <div class="form-group"><label>Jurusan</label><select id="jurusanSiswa" class="form-control"><option ${d.jurusan=='RPL'?'selected':''} value="RPL">RPL</option><option ${d.jurusan=='TKJ'?'selected':''} value="TKJ">TKJ</option><option ${d.jurusan=='MM'?'selected':''} value="MM">MM</option></select></div>
+                        <button type="submit" class="btn-sm">Update</button>
+                    </form>
+                `;
+                document.getElementById('modal').classList.add('show');
+                
+                document.getElementById('formSiswa').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    await db.collection('siswa').doc(id).update({
+                        nisn: document.getElementById('nisn').value,
+                        nama: document.getElementById('namaSiswa').value,
+                        kelas: document.getElementById('kelasSiswa').value,
+                        jurusan: document.getElementById('jurusanSiswa').value
+                    });
+                    Swal.fire('Sukses', 'Data diupdate', 'success');
+                    closeModal();
+                    loadSiswaData();
+                });
+            });
+        }
+        
+        async function hapusSiswa(id) {
+            if (await Swal.fire({title:'Yakin?', icon:'warning', showCancelButton:true}).then(r => r.isConfirmed)) {
+                await db.collection('siswa').doc(id).delete();
+                Swal.fire('Sukses', 'Data dihapus', 'success');
+                loadSiswaData();
+            }
+        }
+        
+        // Guru
+        async function loadGuruData() {
+            try {
+                const data = await db.collection('guru').get();
+                let html = '';
+                data.forEach(d => {
+                    const g = d.data();
+                    html += `<tr><td>${g.nuptk || '-'}</td><td>${g.nama}</td><td>${g.jabatan}</td><td>${g.waliKelas || '-'}</td><td>${g.mapel}</td><td><button class="btn-icon" onclick="editGuru('${d.id}')"><i class="fas fa-edit"></i></button><button class="btn-icon" onclick="hapusGuru('${d.id}')"><i class="fas fa-trash"></i></button></td></tr>`;
+                });
+                document.getElementById('guruBody').innerHTML = html || '<tr><td colspan="6" style="text-align: center;">Belum ada data</td></tr>';
+                
+                if ($.fn.DataTable.isDataTable('#guruTable')) {
+                    $('#guruTable').DataTable().destroy();
+                }
+                $('#guruTable').DataTable({
+                    language: { url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/id.json' }
+                });
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        
+        function tambahGuru() {
+            document.getElementById('modalTitle').textContent = 'Tambah Guru';
+            document.getElementById('modalBody').innerHTML = `
+                <form id="formGuru">
+                    <div class="form-group"><label>NUPTK</label><input type="text" id="nuptk" class="form-control"></div>
+                    <div class="form-group"><label>Nama</label><input type="text" id="namaGuru" class="form-control" required></div>
+                    <div class="form-group"><label>Jabatan</label><select id="jabatanGuru" class="form-control"><option value="guru">Guru</option><option value="wali kelas">Wali Kelas</option></select></div>
+                    <div class="form-group"><label>Mapel</label><input type="text" id="mapelGuru" class="form-control" required></div>
+                    <div class="form-group"><label>Wali Kelas</label><select id="waliKelasGuru" class="form-control"><option value="">-</option><option value="10 RPL">10 RPL</option><option value="10 TKJ">10 TKJ</option><option value="10 MM">10 MM</option><option value="11 RPL">11 RPL</option><option value="11 TKJ">11 TKJ</option><option value="11 MM">11 MM</option><option value="12 RPL">12 RPL</option><option value="12 TKJ">12 TKJ</option><option value="12 MM">12 MM</option></select></div>
+                    <button type="submit" class="btn-sm">Simpan</button>
+                </form>
+            `;
+            document.getElementById('modal').classList.add('show');
+            
+            document.getElementById('formGuru').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await db.collection('guru').add({
+                    nuptk: document.getElementById('nuptk').value,
+                    nama: document.getElementById('namaGuru').value,
+                    jabatan: document.getElementById('jabatanGuru').value,
+                    mapel: document.getElementById('mapelGuru').value,
+                    waliKelas: document.getElementById('waliKelasGuru').value
+                });
+                Swal.fire('Sukses', 'Data disimpan', 'success');
+                closeModal();
+                loadGuruData();
+            });
+        }
+        
+        function editGuru(id) {
+            db.collection('guru').doc(id).get().then(doc => {
+                const d = doc.data();
+                document.getElementById('modalTitle').textContent = 'Edit Guru';
+                document.getElementById('modalBody').innerHTML = `
+                    <form id="formGuru">
+                        <div class="form-group"><label>NUPTK</label><input type="text" id="nuptk" value="${d.nuptk}" class="form-control"></div>
+                        <div class="form-group"><label>Nama</label><input type="text" id="namaGuru" value="${d.nama}" class="form-control"></div>
+                        <div class="form-group"><label>Jabatan</label><select id="jabatanGuru" class="form-control"><option ${d.jabatan=='guru'?'selected':''} value="guru">Guru</option><option ${d.jabatan=='wali kelas'?'selected':''} value="wali kelas">Wali Kelas</option></select></div>
+                        <div class="form-group"><label>Mapel</label><input type="text" id="mapelGuru" value="${d.mapel}" class="form-control"></div>
+                        <button type="submit" class="btn-sm">Update</button>
+                    </form>
+                `;
+                document.getElementById('modal').classList.add('show');
+                
+                document.getElementById('formGuru').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    await db.collection('guru').doc(id).update({
+                        nuptk: document.getElementById('nuptk').value,
+                        nama: document.getElementById('namaGuru').value,
+                        jabatan: document.getElementById('jabatanGuru').value,
+                        mapel: document.getElementById('mapelGuru').value
+                    });
+                    Swal.fire('Sukses', 'Data diupdate', 'success');
+                    closeModal();
+                    loadGuruData();
+                });
+            });
+        }
+        
+        async function hapusGuru(id) {
+            if (await Swal.fire({title:'Yakin?', icon:'warning', showCancelButton:true}).then(r => r.isConfirmed)) {
+                await db.collection('guru').doc(id).delete();
+                Swal.fire('Sukses', 'Data dihapus', 'success');
+                loadGuruData();
+            }
+        }
+        
+        // Absensi
+        function loadAbsensiData() {
+            document.getElementById('filterKelasAbsensi').addEventListener('change', loadSiswaAbsensi);
+            document.getElementById('filterJurusanAbsensi').addEventListener('change', loadSiswaAbsensi);
+        }
+        
+        async function loadSiswaAbsensi() {
+            const kelas = document.getElementById('filterKelasAbsensi').value;
+            const jurusan = document.getElementById('filterJurusanAbsensi').value;
+            if (!kelas || !jurusan) return;
+            
+            const data = await db.collection('siswa').where('kelas', '==', kelas).where('jurusan', '==', jurusan).get();
+            let html = '', no = 1;
+            data.forEach(d => {
+                const s = d.data();
+                html += `<tr><td>${no++}</td><td>${s.nama}</td><td>${s.kelas}</td><td>${s.jurusan}</td><td><select class="form-control status-absensi" data-id="${d.id}"><option value="hadir">Hadir</option><option value="sakit">Sakit</option><option value="izin">Izin</option><option value="alpha">Alpha</option></select></td><td><input type="text" class="form-control keterangan-absensi" placeholder="Keterangan"></td><td><button class="btn-icon" onclick="uploadBukti('${d.id}')"><i class="fas fa-camera"></i></button></td></tr>`;
+            });
+            document.getElementById('absensiBody').innerHTML = html || '<tr><td colspan="7">Tidak ada siswa</td></tr>';
+        }
+        
+        async function simpanAbsensi() {
+            const kelas = document.getElementById('filterKelasAbsensi').value;
+            const jurusan = document.getElementById('filterJurusanAbsensi').value;
+            const tanggal = new Date().toISOString().split('T')[0];
+            const status = document.querySelectorAll('.status-absensi');
+            const keterangan = document.querySelectorAll('.keterangan-absensi');
+            
+            const batch = db.batch();
+            for (let i = 0; i < status.length; i++) {
+                batch.set(db.collection('absensi').doc(), {
+                    siswaId: status[i].dataset.id,
+                    kelas, jurusan, tanggal,
+                    status: status[i].value,
+                    keterangan: keterangan[i].value,
+                    waktu: new Date().toLocaleTimeString()
+                });
+            }
+            await batch.commit();
+            Swal.fire('Sukses', 'Absensi disimpan', 'success');
+        }
+        
+        // Izin
+        async function loadIzinData() {
+            try {
+                const data = await db.collection('izin').orderBy('createdAt', 'desc').get();
+                let html = '';
+                data.forEach(d => {
+                    const i = d.data();
+                    const statusClass = i.status === 'disetujui' ? 'success' : (i.status === 'ditolak' ? 'danger' : 'warning');
+                    html += `<tr><td>${i.tanggalMulai}</td><td>${i.nama}</td><td>${i.kelas}</td><td><span class="badge badge-${i.jenis==='sakit'?'danger':'warning'}">${i.jenis}</span></td><td>${i.keterangan}</td><td><span class="badge badge-${statusClass}">${i.status}</span></td><td>${i.bukti ? '<a href="'+i.bukti+'" target="_blank"><i class="fas fa-file-image"></i></a>' : '-'}</td><td>${i.status==='pending' ? '<button class="btn-icon" onclick="setujuiIzin(\''+d.id+'\')"><i class="fas fa-check"></i></button><button class="btn-icon" onclick="tolakIzin(\''+d.id+'\')"><i class="fas fa-times"></i></button>' : '-'}</td></tr>`;
+                });
+                document.getElementById('izinBody').innerHTML = html || '<tr><td colspan="8">Belum ada data</td></tr>';
+                
+                if ($.fn.DataTable.isDataTable('#izinTable')) {
+                    $('#izinTable').DataTable().destroy();
+                }
+                $('#izinTable').DataTable({
+                    order: [[0, 'desc']],
+                    language: { url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/id.json' }
+                });
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        
+        function ajukanIzin() {
+            document.getElementById('modalTitle').textContent = 'Ajukan Izin';
+            document.getElementById('modalBody').innerHTML = `
+                <form id="formIzin">
+                    <div class="form-group"><label>Jenis</label><select id="jenisIzin" class="form-control"><option value="sakit">Sakit</option><option value="izin">Izin</option></select></div>
+                    <div class="form-group"><label>Tanggal Mulai</label><input type="date" id="tanggalMulai" class="form-control" value="${new Date().toISOString().split('T')[0]}"></div>
+                    <div class="form-group"><label>Tanggal Selesai</label><input type="date" id="tanggalSelesai" class="form-control" value="${new Date().toISOString().split('T')[0]}"></div>
+                    <div class="form-group"><label>Keterangan</label><textarea id="keteranganIzin" class="form-control" rows="3"></textarea></div>
+                    <div class="form-group"><label>Upload Bukti</label><input type="file" id="fileBukti" accept="image/*" class="form-control"></div>
+                    <button type="submit" class="btn-sm">Ajukan</button>
+                </form>
+            `;
+            document.getElementById('modal').classList.add('show');
+            
+            document.getElementById('formIzin').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const file = document.getElementById('fileBukti').files[0];
+                let url = '';
+                if (file) {
+                    const ref = storage.ref('izin/' + Date.now() + '_' + file.name);
+                    await ref.put(file);
+                    url = await ref.getDownloadURL();
+                }
+                
+                await db.collection('izin').add({
+                    userId: currentUser.uid,
+                    nama: document.getElementById('userDisplayName').textContent,
+                    kelas: '11', // harus diganti dengan data real
+                    jurusan: 'RPL',
+                    jenis: document.getElementById('jenisIzin').value,
+                    tanggalMulai: document.getElementById('tanggalMulai').value,
+                    tanggalSelesai: document.getElementById('tanggalSelesai').value,
+                    keterangan: document.getElementById('keteranganIzin').value,
+                    bukti: url,
+                    status: 'pending',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                Swal.fire('Sukses', 'Izin diajukan', 'success');
+                closeModal();
+                loadIzinData();
+            });
+        }
+        
+        async function setujuiIzin(id) {
+            await db.collection('izin').doc(id).update({ status: 'disetujui' });
+            Swal.fire('Sukses', 'Izin disetujui', 'success');
+            loadIzinData();
+            loadDashboardData();
+        }
+        
+        async function tolakIzin(id) {
+            await db.collection('izin').doc(id).update({ status: 'ditolak' });
+            Swal.fire('Info', 'Izin ditolak', 'info');
+            loadIzinData();
+        }
+        
+        // Kas
+        async function loadKasData() {
+            try {
+                const data = await db.collection('kas').orderBy('tanggalBayar', 'desc').get();
+                let html = '', total = 0, no = 1;
+                data.forEach(d => {
+                    const k = d.data();
+                    total += k.jumlah || 0;
+                    html += `<tr><td>${no++}</td><td>${k.namaSiswa}</td><td>${k.kelas}</td><td>${k.bulan}</td><td>Rp ${k.jumlah.toLocaleString()}</td><td>${k.tanggalBayar}</td><td><span class="badge badge-success">Lunas</span></td><td><button class="btn-icon" onclick="editKas('${d.id}')"><i class="fas fa-edit"></i></button><button class="btn-icon" onclick="hapusKas('${d.id}')"><i class="fas fa-trash"></i></button></td></tr>`;
+                });
+                document.getElementById('kasBody').innerHTML = html || '<tr><td colspan="8">Belum ada data</td></tr>';
+                document.getElementById('totalKas').textContent = 'Rp ' + total.toLocaleString();
+                
+                const siswa = await db.collection('siswa').get();
+                document.getElementById('sudahBayar').textContent = data.size;
+                document.getElementById('belumBayar').textContent = siswa.size - data.size;
+                
+                if ($.fn.DataTable.isDataTable('#kasTable')) {
+                    $('#kasTable').DataTable().destroy();
+                }
+                $('#kasTable').DataTable({
+                    language: { url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/id.json' }
+                });
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        
+        function tambahPembayaran() {
+            document.getElementById('modalTitle').textContent = 'Tambah Pembayaran';
+            document.getElementById('modalBody').innerHTML = `
+                <form id="formKas">
+                    <div class="form-group"><label>Siswa</label><select id="siswaKas" class="form-control"></select></div>
+                    <div class="form-group"><label>Bulan</label><select id="bulanKas" class="form-control">${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'].map(b => `<option value="${b}">${b}</option>`).join('')}</select></div>
+                    <div class="form-group"><label>Jumlah</label><input type="number" id="jumlahKas" class="form-control" value="50000"></div>
+                    <div class="form-group"><label>Tanggal Bayar</label><input type="date" id="tanggalBayarKas" class="form-control" value="${new Date().toISOString().split('T')[0]}"></div>
+                    <button type="submit" class="btn-sm">Simpan</button>
+                </form>
+            `;
+            
+            db.collection('siswa').get().then(snap => {
+                let options = '<option value="">Pilih</option>';
+                snap.forEach(d => {
+                    const s = d.data();
+                    options += `<option value="${d.id}" data-nama="${s.nama}" data-kelas="${s.kelas}">${s.nama} - ${s.kelas} ${s.jurusan}</option>`;
+                });
+                document.getElementById('siswaKas').innerHTML = options;
+            });
+            
+            document.getElementById('modal').classList.add('show');
+            
+            document.getElementById('formKas').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const select = document.getElementById('siswaKas');
+                const option = select.options[select.selectedIndex];
+                
+                await db.collection('kas').add({
+                    siswaId: select.value,
+                    namaSiswa: option.dataset.nama,
+                    kelas: option.dataset.kelas,
+                    bulan: document.getElementById('bulanKas').value,
+                    jumlah: parseInt(document.getElementById('jumlahKas').value),
+                    tanggalBayar: document.getElementById('tanggalBayarKas').value
+                });
+                Swal.fire('Sukses', 'Pembayaran dicatat', 'success');
+                closeModal();
+                loadKasData();
+            });
+        }
+        
+        // OSIS
+        async function loadOsisData() {
+            try {
+                const telat = await db.collection('pelanggaran').where('jenisPelanggaran', '==', 'telat').get();
+                document.getElementById('totalTelatOsis').textContent = telat.size;
+                
+                const rambut = await db.collection('pelanggaran').where('jenisPelanggaran', '==', 'rambut').get();
+                document.getElementById('totalRambut').textContent = rambut.size;
+                
+                const seragam = await db.collection('pelanggaran').where('jenisPelanggaran', '==', 'seragam').get();
+                document.getElementById('totalKerapian').textContent = seragam.size;
+                
+                const siswa = await db.collection('siswa').get();
+                let options = '<option value="">Pilih</option>';
+                siswa.forEach(d => {
+                    const s = d.data();
+                    options += `<option value="${d.id}" data-kelas="${s.kelas}" data-jurusan="${s.jurusan}" data-nama="${s.nama}">${s.nama} - ${s.kelas} ${s.jurusan}</option>`;
+                });
+                document.getElementById('osisSiswa').innerHTML = options;
+                
+                document.getElementById('osisSiswa').addEventListener('change', function() {
+                    const opt = this.options[this.selectedIndex];
+                    document.getElementById('osisKelas').value = opt.dataset.kelas || '';
+                    document.getElementById('osisJurusan').value = opt.dataset.jurusan || '';
+                });
+                
+                const pel = await db.collection('pelanggaran').orderBy('createdAt', 'desc').limit(20).get();
+                let pelHtml = '';
+                pel.forEach(d => {
+                    const p = d.data();
+                    pelHtml += `<tr><td>${p.namaSiswa}</td><td>${p.kelas}</td><td>${p.jenisPelanggaran}</td><td>${p.tanggal}</td></tr>`;
+                });
+                document.getElementById('pelanggaranBody').innerHTML = pelHtml || '<tr><td colspan="4">Belum ada</td></tr>';
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        
+        async function simpanPelanggaran(e) {
+            e.preventDefault();
+            const select = document.getElementById('osisSiswa');
+            const opt = select.options[select.selectedIndex];
+            
+            await db.collection('pelanggaran').add({
+                siswaId: select.value,
+                namaSiswa: opt.dataset.nama,
+                kelas: document.getElementById('osisKelas').value,
+                jurusan: document.getElementById('osisJurusan').value,
+                jenisPelanggaran: document.getElementById('osisJenis').value,
+                keterangan: document.getElementById('osisKeterangan').value,
+                tanggal: new Date().toISOString().split('T')[0],
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            Swal.fire('Sukses', 'Pelanggaran dicatat', 'success');
+            loadOsisData();
+        }
+        
+        // Developer
+        async function loadDeveloperData() {
+            try {
+                const users = await db.collection('users').get();
+                let html = '';
+                users.forEach(d => {
+                    const u = d.data();
+                    html += `<tr><td>${u.email}</td><td>${u.role}</td><td>${u.name || '-'}</td><td>${u.kelas || ''} ${u.jurusan || ''}</td><td><button class="btn-icon" onclick="editUser('${d.id}')"><i class="fas fa-edit"></i></button><button class="btn-icon" onclick="hapusUser('${d.id}')"><i class="fas fa-trash"></i></button></td></tr>`;
+                });
+                document.getElementById('devUsersBody').innerHTML = html || '<tr><td colspan="5">Tidak ada user</td></tr>';
+                
+                let userOpt = '<option value="">Pilih</option>';
+                users.forEach(d => userOpt += `<option value="${d.id}">${d.data().email}</option>`);
+                document.getElementById('devUserSelect').innerHTML = userOpt;
+                
+                if ($.fn.DataTable.isDataTable('#usersTable')) {
+                    $('#usersTable').DataTable().destroy();
+                }
+                $('#usersTable').DataTable({
+                    language: { url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/id.json' }
+                });
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        
+        function showDevTab(tab) {
+            document.querySelectorAll('#devRoles, #devBackup, #devUsers').forEach(el => el.style.display = 'none');
+            document.getElementById('dev' + tab.charAt(0).toUpperCase() + tab.slice(1)).style.display = 'block';
+        }
+        
+        async function assignRole(e) {
+            e.preventDefault();
+            const userId = document.getElementById('devUserSelect').value;
+            const role = document.getElementById('devRoleSelect').value;
+            const kelas = document.getElementById('devKelas').value;
+            const jurusan = document.getElementById('devJurusan').value;
+            
+            await db.collection('users').doc(userId).update({ role, kelas, jurusan });
+            
+            const user = await db.collection('users').doc(userId).get();
+            const data = user.data();
+            
+            if (role === 'guru' || role === 'wali') {
+                await db.collection('guru').doc(userId).set({
+                    nama: data.name,
+                    email: data.email,
+                    jabatan: role,
+                    mapel: '-'
+                }, { merge: true });
+            }
+            if (role === 'siswa') {
+                await db.collection('siswa').doc(userId).set({
+                    nama: data.name,
+                    email: data.email,
+                    kelas: kelas,
+                    jurusan: jurusan,
+                    nisn: 'NISN' + Date.now()
+                }, { merge: true });
+            }
+            
+            Swal.fire('Sukses', 'Role diassign', 'success');
+            loadDeveloperData();
+        }
+        
+        function backupDatabase() {
+            Swal.fire('Info', 'Fitur backup akan segera tersedia', 'info');
+        }
+        
+        function restoreDatabase() {
+            Swal.fire('Info', 'Fitur restore akan segera tersedia', 'info');
+        }
+        
+        // Profile
+        function editProfile() {
+            document.getElementById('modalTitle').textContent = 'Edit Profil';
+            document.getElementById('modalBody').innerHTML = `
+                <form id="formProfile">
+                    <div class="form-group"><label>Nama</label><input type="text" id="editNama" class="form-control" value="${document.getElementById('userDisplayName').textContent}"></div>
+                    <div class="form-group"><label>Kelas</label><select id="editKelas" class="form-control"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
+                    <div class="form-group"><label>Jurusan</label><select id="editJurusan" class="form-control"><option value="RPL">RPL</option><option value="TKJ">TKJ</option><option value="MM">MM</option></select></div>
+                    <button type="submit" class="btn-sm">Simpan</button>
+                </form>
+            `;
+            
+            db.collection('users').doc(currentUser.uid).get().then(d => {
+                const data = d.data();
+                if (data.kelas) document.getElementById('editKelas').value = data.kelas;
+                if (data.jurusan) document.getElementById('editJurusan').value = data.jurusan;
+            });
+            
+            document.getElementById('modal').classList.add('show');
+            
+            document.getElementById('formProfile').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await db.collection('users').doc(currentUser.uid).update({
+                    name: document.getElementById('editNama').value,
+                    kelas: document.getElementById('editKelas').value,
+                    jurusan: document.getElementById('editJurusan').value
+                });
+                document.getElementById('userDisplayName').textContent = document.getElementById('editNama').value;
+                Swal.fire('Sukses', 'Profil diupdate', 'success');
+                closeModal();
+            });
+        }
+        
+        // Utility
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+        
+        function refreshAbsensi() {
+            loadDashboardData();
+        }
+        
+        function toggleUserMenu() {
+            Swal.fire({
+                title: 'Menu',
+                text: 'Pilih aksi',
+                showCancelButton: true,
+                confirmButtonText: 'Logout',
+                cancelButtonText: 'Profile'
+            }).then(r => {
+                if (r.isConfirmed) logout();
+                else if (r.dismiss === Swal.DismissReason.cancel) editProfile();
+            });
+        }
+        
+        function showNotifications() {
+            Swal.fire('Info', 'Tidak ada notifikasi baru', 'info');
+        }
+        
+        function uploadBukti(id) {
+            Swal.fire('Info', 'Fitur upload bukti', 'info');
+        }
+    </script>
+</body>
+</html>
